@@ -76,6 +76,9 @@ void runsystem()
   // and runs the motor sending time, position, and load data
   // back via serial until the button is released.
 
+  // Energize relay
+  digitalWrite(PIN_RELAY, HIGH);
+
   // Tare by hand since the tare function in the library is not reliable
   float load_offset = 0.0;
   for (int i=0; i<10; i++)
@@ -87,11 +90,10 @@ void runsystem()
   
   if (digitalRead(PIN_BUTTON) == HIGH)
   {
+    digitalWrite(PIN_RELAY, LOW);
     return;
   }
-  
-  digitalWrite(PIN_RELAY, HIGH);
-  delay(50);
+
   stepper.setCurrentPosition(0);
   digitalWrite(PIN_ENABLE, HIGH);
   delay(10);
